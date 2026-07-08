@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+
+            <h3 class="mb-0">📚 Course Management</h3>
+
+            <a href="{% url 'course_create' %}" class="btn btn-light">
+                <i class="bi bi-plus-circle"></i> Add Course
+            </a>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if courses %}
+
+            <table class="table table-bordered table-hover table-striped">
+
+                <thead class="table-dark">
+
+                    <tr class="text-center">
+
+                        <th>ID</th>
+                        <th>Course Name</th>
+                        <th>Duration</th>
+                        <th width="220">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for course in courses %}
+
+                    <tr>
+
+                        <td class="text-center">
+                            {{ course.id }}
+                        </td>
+
+                        <td>
+                            {{ course.course_name }}
+                        </td>
+
+                        <td>
+                            {{ course.duration }}
+                        </td>
+
+                        <td class="text-center">
+
+                            <a href="{% url 'course_update' course.id %}"
+                               class="btn btn-warning btn-sm">
+
+                                <i class="bi bi-pencil-square"></i>
+                                Edit
+
+                            </a>
+
+                            <a href="{% url 'course_delete' course.id %}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Are you sure you want to delete this course?')">
+
+                                <i class="bi bi-trash"></i>
+                                Delete
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="alert alert-info text-center">
+
+                <h4>No Courses Found</h4>
+
+                <p>Add your first course.</p>
+
+                <a href="{% url 'course_create' %}"
+                   class="btn btn-primary">
+
+                    Add Course
+
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
